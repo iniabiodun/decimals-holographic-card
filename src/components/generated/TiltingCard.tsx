@@ -1,4 +1,3 @@
-import { SortableContainer } from "@/dnd-kit/SortableContainer";
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 type TiltingCardProps = {
@@ -43,8 +42,8 @@ export const TiltingCard = ({
   const gradientY = rotateX / maxTilt * -50 + 50;
 
   // @return
-  return <SortableContainer dndKitId="b4ba4727-bb1b-4091-b859-2b0f69e0ab7e" containerType="regular" prevTag="div" className="flex items-center justify-center p-8" data-magicpath-id="0" data-magicpath-path="TiltingCard.tsx">
-      <SortableContainer dndKitId="7929b7ed-589b-41fc-a274-f8c506168e3f" containerType="regular" prevTag="motion.div" ref={cardRef} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onMouseEnter={handleMouseEnter} animate={{
+  return <div className="flex items-center justify-center p-8">
+      <motion.div ref={cardRef} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave} onMouseEnter={handleMouseEnter} animate={{
       rotateX,
       rotateY,
       scale: isHovered ? 1.05 : 1
@@ -55,35 +54,35 @@ export const TiltingCard = ({
     }} style={{
       perspective: 1000,
       transformStyle: 'preserve-3d'
-    }} className={`relative w-[380px] h-[480px] rounded-2xl cursor-pointer ${className}`} data-magicpath-id="1" data-magicpath-path="TiltingCard.tsx">
-        <SortableContainer dndKitId="a0690adf-ba09-4d8b-b030-7972b198bcc4" containerType="regular" prevTag="div" className="absolute inset-0 rounded-2xl overflow-hidden" style={{
+    }} className={`relative w-[380px] h-[480px] rounded-2xl cursor-pointer ${className}`}>
+        <div className="absolute inset-0 rounded-2xl overflow-hidden" style={{
         boxShadow: isHovered ? '0 30px 60px -15px rgba(0, 0, 0, 0.5), 0 10px 30px -10px rgba(0, 0, 0, 0.3)' : '0 20px 40px -10px rgba(0, 0, 0, 0.3)',
         transition: 'box-shadow 0.3s ease'
-      }} data-magicpath-id="2" data-magicpath-path="TiltingCard.tsx">
+      }}>
           {/* Portrait Image */}
           <div className="absolute inset-0 bg-cover bg-center" style={{
           backgroundImage: `url(${portraitImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
-        }} data-magicpath-id="3" data-magicpath-path="TiltingCard.tsx" />
+        }} />
 
           {/* Subtle gradient overlay for depth */}
           <div className="absolute inset-0 pointer-events-none opacity-30" style={{
           background: `radial-gradient(circle at ${gradientX}% ${gradientY}%, rgba(255, 255, 255, 0.3), transparent 70%)`
-        }} data-magicpath-id="4" data-magicpath-path="TiltingCard.tsx" />
-        </SortableContainer>
+        }} />
+        </div>
 
         {/* Dynamic shadow overlay that follows mouse */}
         <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{
         background: `radial-gradient(circle at ${gradientX}% ${gradientY}%, rgba(0, 0, 0, 0.2), transparent 60%)`,
         mixBlendMode: 'multiply'
-      }} data-magicpath-id="5" data-magicpath-path="TiltingCard.tsx" />
+      }} />
 
         {/* Highlight overlay for 3D effect */}
         <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{
         background: `radial-gradient(circle at ${gradientX}% ${gradientY}%, rgba(255, 255, 255, 0.2), transparent 50%)`,
         mixBlendMode: 'overlay'
-      }} data-magicpath-id="6" data-magicpath-path="TiltingCard.tsx" />
-      </SortableContainer>
-    </SortableContainer>;
+      }} />
+      </motion.div>
+    </div>;
 };
