@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Container, Theme } from './settings/types';
-import { TiltingCard } from './components/generated/TiltingCard';
+import { CardWithImage } from './components/CardWithImage';
 
 let theme: Theme = 'light';
 // only use 'centered' container for standalone components, never for full page apps or websites.
@@ -19,12 +19,12 @@ function App() {
 
   const generatedComponent = useMemo(() => {
     // THIS IS WHERE THE TOP LEVEL GENRATED COMPONENT WILL BE RETURNED!
-    return <TiltingCard />;
+    return <CardWithImage />;
   }, []);
 
   if (container === 'centered') {
     return (
-      <div className="h-full w-full flex flex-col items-center justify-center">
+      <div className="h-full w-full flex flex-col items-center justify-center" style={{ backgroundColor: '#2F2C25' }}>
         {generatedComponent}
       </div>
     );
